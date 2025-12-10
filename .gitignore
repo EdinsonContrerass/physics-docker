@@ -1,0 +1,51 @@
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+*.egg
+.mypy_cache/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Entornos virtuales
+venv/
+env/
+.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+.docker/
+
+# Archivos generados por Manim (mantener estructura pero no contenido)
+media/videos/
+media/images/
+media/Tex/
+media/**/*.mp4
+media/**/*.png
+media/**/*.jpg
+media/**/*.gif
+
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+
+# No ignorar archivos de configuración importantes
+!.gitkeep

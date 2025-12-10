@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # Terminal interactiva
+  physics-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: physics-simulation:latest
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./projects:/workspace/projects
+      - ./media:/workspace/media
+      - ./data:/workspace/data
+    environment:
+      - PYTHONPATH=/workspace
+    working_dir: /workspace
+    command: /bin/bash
+
+  # Jupyter Lab (usa la imagen ya construida, no construye)
+  jupyter:
+    image: physics-simulation:latest
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./projects:/workspace/projects
+      - ./media:/workspace/media
+      - ./data:/workspace/data
+    environment:
+      - PYTHONPATH=/workspace
+      - JUPYTER_TOKEN=physics2024
+    working_dir: /workspace
+    command: [ "jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--allow-root", "--no-browser", "--ServerApp.token=physics2024" ]
